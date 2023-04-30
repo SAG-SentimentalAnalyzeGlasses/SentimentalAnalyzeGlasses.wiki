@@ -6,8 +6,8 @@ Welcome to the SentimentalAnalyzeGlasses wiki. (Still under Construction.)
 
 ***
 
-> 01. Introduction
-> 
+## 01. Introduction
+
 
 ### 목적
 
@@ -32,8 +32,8 @@ SAG는 안드로이드 앱으로, 말과 표정을 결합하여 상대방의 감
 
 ***
 
-> 02. 주요 기능
-> 
+## 02. 주요 기능
+
 
 ### Text에 대한 감정 분석
 
@@ -67,8 +67,8 @@ Text가 입력되지 않으면 **Graph 1**은 중단되고 **Graph 1**만 나타
 
 ***
 
-> 03. 사용된 기술
-> 
+## 03. 사용된 기술
+
 - 구글의 STT API
     1. 마이크를 통해 입력된 Voice file은 Google STT를  사용하여 Text데이터로 변환되어 사용했다.
 - Vision (OpenCV 라이브러리)
@@ -88,8 +88,8 @@ Text가 입력되지 않으면 **Graph 1**은 중단되고 **Graph 1**만 나타
 
 ***
 
-> 04. 한계점 및 향후 발전
-> 
+## 04. 한계점 및 향후 발전
+
 1. 하드웨어 한계: 디바이스마다 성능이 달라 조금 오래된 기기는 처리 시간이 더 걸린다.
 2. 한국어 발화 텍스트 데이터가 많지 않아 텍스트 부분의 정확도는 86%로 아직까지는 그렇게 높지 않았다. 더 많은 데이터를 수집하여 감정 분석 모델의 정확도를 높여야 한다.
 3. 카메라에 두사람 이상이 비춰지면 모두를 인식해버린다.
@@ -99,8 +99,8 @@ Text가 입력되지 않으면 **Graph 1**은 중단되고 **Graph 1**만 나타
 
 ***
 
-> 05. 팀원
-> 
+## 05. 팀원
+
 - 강나현
     
     <aside>
@@ -145,8 +145,8 @@ Text가 입력되지 않으면 **Graph 1**은 중단되고 **Graph 1**만 나타
 
 ***
 
-> 06. 데이터 수집
-> 
+## 06. 데이터 수집
+
 - Ai hub
     - 한국어 발화 데이터
 - kaggle
@@ -156,8 +156,8 @@ Text가 입력되지 않으면 **Graph 1**은 중단되고 **Graph 1**만 나타
 
 ***
 
-> 07. 참고자료
-> 
+## 07. 참고자료
+
 - [구글의 STT API](https://cloud.google.com/speech-to-text)
 - [OpenCV 라이브러리](https://opencv.org/)
 - [Sentiment Analysis with Python](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)
