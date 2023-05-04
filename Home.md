@@ -2,162 +2,146 @@
 
 Welcome to the SentimentalAnalyzeGlasses wiki. (Still under Construction.)
 
+> 01. Introduction
+> 
 
+### Purpose
 
-***
+- We want to help people who have difficulty understanding the other person's feelings when talking.
+- I wondered how good the results could be if I analyzed emotions by combining "visual" and "hearing," the most decisive factors in grasping emotions.
 
-## 01. Introduction
+### Project
 
+SAG is an Android app that combines words and facial expressions to analyze the other person's emotions. The application was developed using Google's Speech to Text (STT) API and the OpenCV library.
 
-### 목적
+### User Manual
 
-- 상대방의 감정을 파악하는 것을 어려워 한는 사람들에게 대화할 때에 도움을 주고자 한다.
-- 감정을 파악하는 가장 결정적인 요소인 ‘시각’과 ‘청각’을 결합하여 감정을 분석한다면 얼마나 좋은 결과가 나올 수 있을 지 의문을 가지게 되었다.
+1. Wear glasses with a camera attached.
+2. Turn on the SAG application and press the emotion analysis button.
+3. The image comes into the camera attached to the glasses until the button is pressed again to analyze the emotion, and the voice comes into the cell phone microphone to analyze the emotion.
+4. Emotional analysis results are integrated and can be visually viewed in the graph below.
 
-### 간단 소개
+### Implementation environment
 
-SAG는 안드로이드 앱으로, 말과 표정을 결합하여 상대방의 감정을 분석해주는 기능을 제공합니다. 이 어플리케이션은 구글의 STT(Speech to Text) API와 OpenCV 라이브러리를 사용하여 개발되었습니다.
+- Android Studio
 
-### 사용자 메뉴얼
+> 02. Key Features
+> 
 
-1. 카메라가 부착된 안경을 쓴다.
-2. SAG 어플을 키고 감정 분석 버튼을 누른다.
-3. 다시 버튼을 눌러 종료할 때까지 안경에 부착된 카메라로 이미지가 들어와 감정을 분석하고, 휴대폰 마이크로 음성이 들어와 감정을 분석하게 된다.
-4. 감정분석 결과는 통합되어 하단의 그래프로 시각적으로 볼 수 있다.
+### Analyzing Emotions for Text
 
-### 구현 환경
+Using Google's STT API, emotional analysis is conducted in units of sentences until the pose occurs for 1.5 seconds until the user presses the analysis button of the application and presses stop. Since the user can see the result value of the last one second, he/she may feel that emotion analysis is performed in real time. The speech of the voice until 1.5 seconds occurs is accumulated in the array by word, and the final array is analyzed to derive the evaluation result.
 
-- 안드로이드 스튜디오
+(The reason why pos is not 1 second: relatively, the image results can be derived immediately, but the text needs some syllables to be stacked to improve accuracy. The emotional analysis cycle time of 3 seconds for the voice part was determined by judging the analysis results of Korean speech that could speak 10 syllables per second as soon as possible.)
 
+### Analysis of feelings for Vision
 
-***
+The facial expressions input to the camera are analyzed at intervals of 0.2 seconds to have them in memory and derive the average value for the last second when outputting the result value.
 
-## 02. 주요 기능
+Use to detect user expressions every 0.2 seconds and run face detection using the OpenCV library. Based on this, the user's expression is classified into six categories: joy, sadness, surprise, and anger and applied to the emotional model.
 
+### Text + Vision Final Emotion Analysis
 
-### Text에 대한 감정 분석
+In the case of Surprise and Neutral, where the positive and negative are unclear, one result value is finally derived using the tournament method between video and voice. If the video and voice show the opposite value, a new camera emotion image at that time is taken and the result is derived from it. In the case of Fear, Angry, Sad, Disgust, and happy, where the positive and negative are more clear, the result value is printed as it is if the image and voice results are the same, and if the results are not the same, the camera image emotion data at the current time is obtained and returned.
 
-구글의 STT API를 사용하여 사용자가 어플의 분석 버튼을 누르고 중단을 누를 때까지 pose가 1.5초 발생하기 전까지의 문장을 단위로 감정 분석이 진행된다. 사용자는 직전의 1초 결과값을 볼 수 있기 때문에 실시간으로 감정분석이 된다는 느낌을 받을 수 있다. Voice의 pose가 1.5초가 발생하기 전 까지의 발화에 대해 단어별로 어레이에 쌓이게 되고, 최종적으로 담긴 어레이를 분석하여 감정 결과가 도출된다.
+### Display Graphs
 
-(pose가 1초가 아닌 이유: 상대적으로 이미지 결과는 바로 도출이 가능하나 텍스트는 어느정도 음절이 쌓여야 정확도를 높일 수 있기 때문이다. 빠르면 초당 10음절을 말할 수 있는 한국어 발화의 분석 결과를 판단하여 voice부분은 3초라는 감정 분석 cycle시간을 결정하였다.)
+The analysis results were displayed as a graph in the Android app so that they could be seen visually.
 
-### Vision에 대한 감정 분석
+- **Graph 1**: Plot emotion analysis results for vision in 1-second increments and plot them to lead to lines.
+- **Graph 2**: Graphs the results calculated by integrating the emotional analysis results for vision and the emotional analysis results for text.
 
-카메라로 입력받은 표정을 0.2초 간격으로 이미지의 감정을 분석하여 메모리에 가지고 있다가 결과값을 출력할 때에 직전의 1초동안의 평균값을 도출해낸다.
+If Text is not entered, **Graph 1** is aborted and only **Graph 1** appears.
 
-사용하여 0.2초에 한 번씩 사용자의 표정을 감지하고, OpenCV 라이브러리를 사용하여 face detection을 실행합니다. 이를 바탕으로 사용자의 표정을 기쁨, 슬픔, 놀람, 화남 등 6가지로 분류하여 감정 모델에 적용합니다.
+### Display Speech
 
-### Text + Vision 최종 감정 분석
+The speech can be seen being converted to Text at the bottom and written down.
 
-긍부정이 불분명한 Surprise 와 Neutral의 경우 비디오와 보이스 중 토너먼스 식으로 하여 최종적으로 하나의 결과값을 도출한다. 비디오와 보이스가 정 반대의 값을 나타내면 그 시점의 카메라 감정 이미지를 새로 가져와서 그것으로 결과를 도출한다. 긍부정이 좀 더 명확한 Fear, Angry, Sad, Disgust, happy 의 경우 이미지와 보이스의 결과가 동일한 경우 그대로 결과값을 출력하고 결과가 동일하지 않으면 현재 시점의 카메라 이미지 감정 데이터 가져와 이를 반환한다.
+> 03. Technology used
+> 
 
-### 그래프 표시
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8154e44c-7ae9-4c75-953b-fd446c29d504/Untitled.png)
 
-분석 결과는 안드로이드 앱에서 그래프로 표시되어 시각적으로 볼 수 있게 하였다.
+- Google's STT API
+    1. The Voice file entered through the microphone was converted to Text data using Google STT and used.
+- Vision (OpenCV Library)
+    1. Hand over the best image file from the camera to openCV.
+    2. 90 degree rotation with Core.filp() (for proper prediction)
+    3. Conversion of GrayScale
+    4. Find the coordinates of the face area in the image with the Cascade Classifier. (However, if the image found does not meet the reference value, it is discarded without recognizing it as a face.)
+    5. Image crop with found coordinates
+- Emotional Analysis Model
+    1. Convert to ByteBuffer after Bitmap conversion. (Because it must fit the input format of the interpreter)
+    2. Use ByteBuffer as an input value in TensorflowLite interpreter, and the application graphically displays the emotion analysis value by returning the analyzed emotion value as a float value.
+- Text Analysis Model
+    1. Create an emotional analysis learning model with Kedle's daily speech data.
+    2. Data imbalance problem of learning data → handled through nearmiss. Processed data is learned by LSTM.
+    3. The learned model is converted into a tensorflow lite file and uploaded to the server so that emotional analysis can be performed on the server.
+    4. 
 
-- **Graph 1**: vision에 대한 감정 분석 결과를 1초 단위로 점을 찍고 선으로 이어지게 그래프를 그린다.
-- **Graph 2:** vision에 대한 감정분석 결과와 text에 대한 감정분석 결과를 통합하여 산출한 결과를 그래프로 나타낸다.
+> 04. Limitations and Future Development
+> 
+1. Hardware limitations: Different devices have different performance, so older devices take more processing time.
+2. Since there is not much Korean speech text data, the accuracy of the text part is 86%, which has not been that high so far. More data should be collected to increase the accuracy of the emotion analysis model.
+3. When more than one person is shown on the camera, everyone is recognized.
+4. The weight of the two results of vision and voice should be calculated more accurately to derive the result value.
+5. In the future, it can be applied to CCTV, psychological counseling, and user management systems and used in various fields such as crime, psychology, and iot.
 
-Text가 입력되지 않으면 **Graph 1**은 중단되고 **Graph 1**만 나타나게 된다.
-
-### 발화 표시
-
-발화는 하단에 Text로 변환되어 적히는 모습을 볼 수 있다.
-
-
-***
-
-## 03. 사용된 기술
-
-- 구글의 STT API
-    1. 마이크를 통해 입력된 Voice file은 Google STT를  사용하여 Text데이터로 변환되어 사용했다.
-- Vision (OpenCV 라이브러리)
-    1. 카메라에서 쵤영된 이미지 파일을 openCV로 넘겨줌.
-    2. Core.filp()으로 90도 회전. (제대로 된 예측을 위해)
-    3. GrayScale 변환
-    4. CascadeClassifier로 이미지에서 face영역 좌표 찾기. (단, 찾아낸 이미지가 기준 값에 미달할 경우 얼굴로 인식하지 않고 버림.)
-    5. 찾아낸 좌표로 이미지 크롭
-- 감정 분석 모델
-    1. Bitmap변환 후 ByteBuffer로 변환. (인터프리터의 입력 형식에 맞아야 하기 때문)
-    2. TensorflowLite 인터프리터에 ByteBuffer를 입력 값으로 사용하고, 분석된 감정 값을 float형 값으로 반환받아 어플리케이션에서 감정분석값을 그래프로 표시해줍니다.
-- Text 분석 모델
-    1. 케들의 일상발화 데이터로 감정분석 학습모델을 만든다.
-    2. 학습데이터의 데이터 불균형 문제 → nearmiss를 통해 처리. 처리된 데이터는 LSTM으로 학습.
-    3. 학습된 모델은 tensorflow lite 파일로 변환시켜 서버에 올려서버에서 감정분석이 이루어 질 수 있도록 한다.
-    
-
-***
-
-## 04. 한계점 및 향후 발전
-
-1. 하드웨어 한계: 디바이스마다 성능이 달라 조금 오래된 기기는 처리 시간이 더 걸린다.
-2. 한국어 발화 텍스트 데이터가 많지 않아 텍스트 부분의 정확도는 86%로 아직까지는 그렇게 높지 않았다. 더 많은 데이터를 수집하여 감정 분석 모델의 정확도를 높여야 한다.
-3. 카메라에 두사람 이상이 비춰지면 모두를 인식해버린다.
-4. vision과 voice의 두 결과치의 가중치를 조금 더 정확히 계산하여 결과값을 도출해야 한다.
-5. 향후 CCTV, 심리상담, 사용자 관리 시스템등에 적용되어 범죄, 심리, iot등 다양한 분야에 사용될 수 있다.
-
-
-***
-
-## 05. 팀원
-
-- 강나현
+> 05. 팀원
+> 
+- Kang Nahyun
     
     <aside>
-    🏁 역할
-    텍스트처리 과정에서 모델 학습 및 ppt자료 제작.
+    🏁 Role
+    Training a text processing model and creating a presentation.
     
     </aside>
     
     - Gachon University. Department of Software. 201835401
-    - email: rkdskgusdl@gmail.com
-- 권성현
+    - email: [[rkdskgusdl@gmail.com](mailto:rkdskgusdl@gmail.com)](mailto:rkdskgusdl@gmail.com)
+- Kwun Seonghyun
     
     <aside>
     🏁 역할
-    이미지 처리과정에서 얼굴인식, 표정 분석 및 안드로이드 스튜디오 어플리케이션 제작
+    Face recognition, expression analysis, and development of an Android Studio application in the image processing workflow.
     
     </aside>
     
     - Gachon University. Department of Software. 201935121
-    - email: rushhour.k@gmail.com
-- 김다미
+    - email: [[rushhour.k@gmail.com](mailto:rushhour.k@gmail.com)](mailto:rushhour.k@gmail.com)
+- Kim Dami
     
     <aside>
     🏁 역할
-    텍스트처리 과정에서 모델 학습 및 서버 적용.
+    Model training and server deployment in the text processing workflow.
     
     </aside>
     
     - Gachon University. Department of Software. 202035308
-    - email: sspdami00@gmail.com
-- 임혜균
+    - email: [[sspdami00@gmail.com](mailto:sspdami00@gmail.com)](mailto:sspdami00@gmail.com)
+- Yim Hyegyun
     
     <aside>
     🏁 역할
-    이미지 처리과정에서 감정분석 그래프를 구현 및 어플리케이션 UI 를 제작.
+    Implementation of emotion analysis graphs and development of application user interface in the image processing workflow.
     
     </aside>
     
     - Gachon University. Department of Software. 201935121
-    - email: hgyim00@gmail.com
+    - email: [[hgyim00@gmail.com](mailto:hgyim00@gmail.com)](mailto:hgyim00@gmail.com)
     
 
-***
-
-## 06. 데이터 수집
-
+> 07. Data collection
+> 
 - Ai hub
-    - 한국어 발화 데이터
+    - Korean speech data
 - kaggle
-    - 텍스트 데이터
-    - 표정 데이터
+    - Text data
+    - Facial expression data
     
 
-***
-
-## 07. 참고자료
-
-- [구글의 STT API](https://cloud.google.com/speech-to-text)
-- [OpenCV 라이브러리](https://opencv.org/)
-- [Sentiment Analysis with Python](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)
+> 06. Reference
+> 
+- [[구글의 STT API](https://cloud.google.com/speech-to-text)](https://cloud.google.com/speech-to-text)
+- [[OpenCV 라이브러리](https://opencv.org/)](https://opencv.org/)
+- [[Sentiment Analysis with Python](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)
