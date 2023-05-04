@@ -2,8 +2,7 @@
 
 Welcome to the SentimentalAnalyzeGlasses wiki. (Still under Construction.)
 
-> 01. Introduction
-> 
+## 01. Introduction
 
 ### Purpose
 
@@ -25,8 +24,7 @@ SAG is an Android app that combines words and facial expressions to analyze the 
 
 - Android Studio
 
-> 02. Key Features
-> 
+## 02. Key Features
 
 ### Analyzing Emotions for Text
 
@@ -57,10 +55,8 @@ If Text is not entered, **Graph 1** is aborted and only **Graph 1** appears.
 
 The speech can be seen being converted to Text at the bottom and written down.
 
-> 03. Technology used
-> 
-
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8154e44c-7ae9-4c75-953b-fd446c29d504/Untitled.png)
+## 03. Technology used
+![image](https://user-images.githubusercontent.com/74479972/236084132-641138cd-3b67-46ff-805a-151d29d90513.png)
 
 - Google's STT API
     1. The Voice file entered through the microphone was converted to Text data using Google STT and used.
@@ -79,16 +75,14 @@ The speech can be seen being converted to Text at the bottom and written down.
     3. The learned model is converted into a tensorflow lite file and uploaded to the server so that emotional analysis can be performed on the server.
     4. 
 
-> 04. Limitations and Future Development
-> 
+## 04. Limitations and Future Development
 1. Hardware limitations: Different devices have different performance, so older devices take more processing time.
 2. Since there is not much Korean speech text data, the accuracy of the text part is 86%, which has not been that high so far. More data should be collected to increase the accuracy of the emotion analysis model.
 3. When more than one person is shown on the camera, everyone is recognized.
 4. The weight of the two results of vision and voice should be calculated more accurately to derive the result value.
 5. In the future, it can be applied to CCTV, psychological counseling, and user management systems and used in various fields such as crime, psychology, and iot.
 
-> 05. 팀원
-> 
+## 05. 팀원
 - Kang Nahyun
     
     <aside>
@@ -131,8 +125,7 @@ The speech can be seen being converted to Text at the bottom and written down.
     - email: [[hgyim00@gmail.com](mailto:hgyim00@gmail.com)](mailto:hgyim00@gmail.com)
     
 
-> 07. Data collection
-> 
+## 06. Data collection
 - Ai hub
     - Korean speech data
 - kaggle
@@ -140,8 +133,7 @@ The speech can be seen being converted to Text at the bottom and written down.
     - Facial expression data
     
 
-> 06. Reference
-> 
+## 07. Reference
 - [[구글의 STT API](https://cloud.google.com/speech-to-text)](https://cloud.google.com/speech-to-text)
 - [[OpenCV 라이브러리](https://opencv.org/)](https://opencv.org/)
 - [[Sentiment Analysis with Python](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)
