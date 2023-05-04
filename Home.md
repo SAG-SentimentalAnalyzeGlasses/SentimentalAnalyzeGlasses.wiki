@@ -73,7 +73,7 @@ The speech can be seen being converted to Text at the bottom and written down.
     1. Create an emotional analysis learning model with Kedle's daily speech data.
     2. Data imbalance problem of learning data → handled through nearmiss. Processed data is learned by LSTM.
     3. The learned model is converted into a tensorflow lite file and uploaded to the server so that emotional analysis can be performed on the server.
-    4. 
+  
 
 ## 04. Limitations and Future Development
 1. Hardware limitations: Different devices have different performance, so older devices take more processing time.
