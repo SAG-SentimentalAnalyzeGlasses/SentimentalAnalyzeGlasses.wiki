@@ -131,6 +131,9 @@ The speech can be seen being converted to Text at the bottom and written down.
 - kaggle
     - Text data
     - Facial expression data
+- ETRI 나눔
+    - 한국어 멀티모달 감정데이터셋 2020 (KEMDy20)
+
     
 
 ## 07. Reference
