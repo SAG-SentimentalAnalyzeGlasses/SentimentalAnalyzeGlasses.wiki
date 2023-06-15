@@ -117,7 +117,7 @@ In various industries such as automotive, chemicals, real estate, textiles, ener
 - Kwun Seonghyun
     
     <aside>
-    🏁 역할
+    🏁 Role
     Face recognition, expression analysis, and development of an Android Studio application in the image processing workflow.
     
     </aside>
@@ -127,7 +127,7 @@ In various industries such as automotive, chemicals, real estate, textiles, ener
 - Kim Dami
     
     <aside>
-    🏁 역할
+    🏁 Role
     Model training and server deployment in the text processing workflow.
     
     </aside>
@@ -137,7 +137,7 @@ In various industries such as automotive, chemicals, real estate, textiles, ener
 - Yim Hyegyun
     
     <aside>
-    🏁 역할
+    🏁 Role
     Implementation of emotion analysis graphs and development of application user interface in the image processing workflow.
     
     </aside>
