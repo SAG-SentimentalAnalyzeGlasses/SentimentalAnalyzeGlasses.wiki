@@ -85,12 +85,16 @@ The speech can be seen being converted to Text at the bottom and written down.
   
 ## 04. Marketing Plan
 ### Market Analysis
+<img width="1011" alt="image" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/8ed5b0ee-277b-44b2-b257-a6ec1fcdfbc1">
+
 > According to the report "Global Emotion Detection and Recognition Market" published by Market and Market, the global emotion detection and recognition market is projected to grow at a compound annual growth rate (CAGR) of 11.3% from 2020 to 2026. The market size, which was 19.5 billion dollars in 2020, is predicted to reach 37.1 billion dollars by 2026.
 
 ### Service Target
 In various industries such as automotive, chemicals, real estate, textiles, energy, manufacturing, and more, emotion detection and recognition technology can be utilized to minimize or restrict fraudulent activities. Emotion estimation technology has diverse applications, ranging from simply improving customer experience to product-market research, automotive, education, and beyond. As an actual example, Panasonic conducted an experiment applying emotion estimation technology in sports stadiums. They captured the expressions of the audience using cameras, analyzed the emotions, and visualized the satisfaction level of the audience regarding game content and fan services during live professional sports matches.
 
 ### SWOT analysis
+<img width="1012" alt="image" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/a7c84809-549a-4379-9287-638cedcdc0bb">
+
 - S (Strengths): Real-time graph visualization of results, high prediction accuracy through multimodal inputs.
 - W (Weaknesses): Hardware limitations depending on device performance, recognition of all users appearing on the camera.
 - O (Opportunities): With the onset of the COVID-19 pandemic, there has been a collective social stress phenomenon known as "corona blues," which indicates that the emotional analysis industry continues to exhibit a progressive growth rate.
