@@ -10,6 +10,10 @@ Welcome to the SentimentalAnalyzeGlasses wiki. (Still under Construction.)
 - I wondered how good the results could be if I analyzed emotions by combining "visual" and "hearing," the most decisive factors in grasping emotions.
 
 ### Project
+<img width="190" alt="스크린샷 2023-06-15 오후 8 32 10" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/5a30fa82-349a-49f1-b210-9357464c8c82">
+<br/>
+<img width="777" alt="스크린샷 2023-06-15 오후 9 15 00" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/f745a08d-381d-4570-b338-d43c552846c5">
+
 
 SAG is an Android app that combines words and facial expressions to analyze the other person's emotions. The application was developed using Google's Speech to Text (STT) API and the OpenCV library.
 
