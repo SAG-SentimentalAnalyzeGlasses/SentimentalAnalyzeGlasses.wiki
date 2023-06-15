@@ -92,7 +92,7 @@ The speech can be seen being converted to Text at the bottom and written down.
     </aside>
     
     - Gachon University. Department of Software. 201835401
-    - email: [[rkdskgusdl@gmail.com](mailto:rkdskgusdl@gmail.com)](mailto:rkdskgusdl@gmail.com)
+    - email: [[rkdskgusdl@gmail.com](mailto:rkdskgusdl@gmail.com)]
 - Kwun Seonghyun
     
     <aside>
@@ -102,7 +102,7 @@ The speech can be seen being converted to Text at the bottom and written down.
     </aside>
     
     - Gachon University. Department of Software. 201935121
-    - email: [[rushhour.k@gmail.com](mailto:rushhour.k@gmail.com)](mailto:rushhour.k@gmail.com)
+    - email: [[rushhour.k@gmail.com](mailto:rushhour.k@gmail.com)]
 - Kim Dami
     
     <aside>
@@ -112,7 +112,7 @@ The speech can be seen being converted to Text at the bottom and written down.
     </aside>
     
     - Gachon University. Department of Software. 202035308
-    - email: [[sspdami00@gmail.com](mailto:sspdami00@gmail.com)](mailto:sspdami00@gmail.com)
+    - email: [[sspdami00@gmail.com](mailto:sspdami00@gmail.com)]
 - Yim Hyegyun
     
     <aside>
@@ -122,7 +122,7 @@ The speech can be seen being converted to Text at the bottom and written down.
     </aside>
     
     - Gachon University. Department of Software. 201935121
-    - email: [[hgyim00@gmail.com](mailto:hgyim00@gmail.com)](mailto:hgyim00@gmail.com)
+    - email: [[hgyim00@gmail.com](mailto:hgyim00@gmail.com)]
     
 
 ## 06. Data collection
