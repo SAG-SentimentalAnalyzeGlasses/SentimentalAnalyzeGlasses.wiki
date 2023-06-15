@@ -79,15 +79,21 @@ The speech can be seen being converted to Text at the bottom and written down.
     2. Data imbalance problem of learning data → handled through nearmiss. Processed data is learned by LSTM.
     3. The learned model is converted into a tensorflow lite file and uploaded to the server so that emotional analysis can be performed on the server.
   
+## 04. Marketing Plan
+The following is the SWOT analysis of our application that we have developed.
+S (Strengths): Real-time graph visualization of results, high prediction accuracy through multimodal inputs.
+W (Weaknesses): Hardware limitations depending on device performance, recognition of all users appearing on the camera.
+O (Opportunities): With the onset of the COVID-19 pandemic, there has been a collective social stress phenomenon known as "corona blues," which indicates that the emotional analysis industry continues to exhibit a progressive growth rate.
+T (Threats): There is a scarcity of Korean speech data, and there is a significant cost involved in building emotion detection and recognition systems, with low return on investment.
 
-## 04. Limitations and Future Development
+## 05. Limitations and Future Development
 1. Hardware limitations: Different devices have different performance, so older devices take more processing time.
 2. Since there is not much Korean speech text data, the accuracy of the text part is 86%, which has not been that high so far. More data should be collected to increase the accuracy of the emotion analysis model.
 3. When more than one person is shown on the camera, everyone is recognized.
 4. The weight of the two results of vision and voice should be calculated more accurately to derive the result value.
 5. In the future, it can be applied to CCTV, psychological counseling, and user management systems and used in various fields such as crime, psychology, and iot.
 
-## 05. 팀원
+## 06. 팀원
 - Kang Nahyun
     
     <aside>
@@ -130,7 +136,7 @@ The speech can be seen being converted to Text at the bottom and written down.
     - email: [[hgyim00@gmail.com](mailto:hgyim00@gmail.com)]
     
 
-## 06. Data collection
+## 07. Data collection
 - Ai hub
     - Korean speech data
 - kaggle
@@ -141,7 +147,7 @@ The speech can be seen being converted to Text at the bottom and written down.
 
     
 
-## 07. Reference
+## 08. Reference
 - [[구글의 STT API](https://cloud.google.com/speech-to-text)](https://cloud.google.com/speech-to-text)
 - [[OpenCV 라이브러리](https://opencv.org/)](https://opencv.org/)
 - [[Sentiment Analysis with Python](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)
