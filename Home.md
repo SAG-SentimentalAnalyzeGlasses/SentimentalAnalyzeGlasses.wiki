@@ -81,10 +81,10 @@ The speech can be seen being converted to Text at the bottom and written down.
   
 ## 04. Marketing Plan
 The following is the SWOT analysis of our application that we have developed.
-S (Strengths): Real-time graph visualization of results, high prediction accuracy through multimodal inputs.
-W (Weaknesses): Hardware limitations depending on device performance, recognition of all users appearing on the camera.
-O (Opportunities): With the onset of the COVID-19 pandemic, there has been a collective social stress phenomenon known as "corona blues," which indicates that the emotional analysis industry continues to exhibit a progressive growth rate.
-T (Threats): There is a scarcity of Korean speech data, and there is a significant cost involved in building emotion detection and recognition systems, with low return on investment.
+- S (Strengths): Real-time graph visualization of results, high prediction accuracy through multimodal inputs.
+- W (Weaknesses): Hardware limitations depending on device performance, recognition of all users appearing on the camera.
+- O (Opportunities): With the onset of the COVID-19 pandemic, there has been a collective social stress phenomenon known as "corona blues," which indicates that the emotional analysis industry continues to exhibit a progressive growth rate.
+- T (Threats): There is a scarcity of Korean speech data, and there is a significant cost involved in building emotion detection and recognition systems, with low return on investment.
 
 ## 05. Limitations and Future Development
 1. Hardware limitations: Different devices have different performance, so older devices take more processing time.
