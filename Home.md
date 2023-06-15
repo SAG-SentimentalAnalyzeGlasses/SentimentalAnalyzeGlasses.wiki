@@ -20,9 +20,14 @@ SAG is an Android app that combines words and facial expressions to analyze the 
 3. The image comes into the camera attached to the glasses until the button is pressed again to analyze the emotion, and the voice comes into the cell phone microphone to analyze the emotion.
 4. Emotional analysis results are integrated and can be visually viewed in the graph below.
 
-### Implementation environment
+### Installation environment
 
 - Android Studio
+
+### Library
+
+- Text: Keras, Tensorflow, openCV
+- Graph: MPAndroidChart 
 
 ## 02. Key Features
 
