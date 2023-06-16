@@ -28,9 +28,12 @@ SAG is an Android app that combines words and facial expressions to analyze the 
 
 - Android Studio
 
+- Google Colaboratory
+
 ### Library
 
-- Text: Keras, Tensorflow, openCV
+- Text: Keras, Tensorflow
+- Vision: openCV
 - Graph: MPAndroidChart 
 
 ## 02. Key Features
