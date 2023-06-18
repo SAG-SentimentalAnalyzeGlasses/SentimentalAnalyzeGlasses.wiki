@@ -10,9 +10,9 @@ Welcome to the SentimentalAnalyzeGlasses wiki. (Still under Construction.)
 - I wondered how good the results could be if I analyzed emotions by combining "visual" and "hearing," the most decisive factors in grasping emotions.
 
 ### Project
-<img width="190" alt="스크린샷 2023-06-15 오후 8 32 10" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/5a30fa82-349a-49f1-b210-9357464c8c82">
+<img width="190" alt="Project1" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/5a30fa82-349a-49f1-b210-9357464c8c82">
 <br/>
-<img width="777" alt="스크린샷 2023-06-15 오후 9 15 00" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/f745a08d-381d-4570-b338-d43c552846c5">
+<img width="500" alt="Project2" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/f745a08d-381d-4570-b338-d43c552846c5">
 
 
 SAG is an Android app that combines words and facial expressions to analyze the other person's emotions. The application was developed using Google's Speech to Text (STT) API and the OpenCV library.
@@ -51,6 +51,7 @@ The facial expressions input to the camera are analyzed at intervals of 0.2 seco
 Use to detect user expressions every 0.2 seconds and run face detection using the OpenCV library. Based on this, the user's expression is classified into six categories: joy, sadness, surprise, and anger and applied to the emotional model.
 
 ### Text + Vision Final Emotion Analysis
+<img width="1068" alt="Text + Vision Final Emotion Analysis" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/d1c840e7-ddf2-458d-89c0-6f04b5ea3978">
 
 In the case of Surprise and Neutral, where the positive and negative are unclear, one result value is finally derived using the tournament method between video and voice. If the video and voice show the opposite value, a new camera emotion image at that time is taken and the result is derived from it. In the case of Fear, Angry, Sad, Disgust, and happy, where the positive and negative are more clear, the result value is printed as it is if the image and voice results are the same, and if the results are not the same, the camera image emotion data at the current time is obtained and returned.
 
