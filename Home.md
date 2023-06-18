@@ -59,6 +59,9 @@ In the case of Surprise and Neutral, where the positive and negative are unclear
 
 The analysis results were displayed as a graph in the Android app so that they could be seen visually.
 
+<img width="244" alt="스크린샷 2023-06-18 오후 4 10 19" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/bf11c688-efdb-418b-a7b4-6226ad34e02c">
+
+
 - **Graph 1**: Plot emotion analysis results for vision in 1-second increments and plot them to lead to lines.
 - **Graph 2**: Graphs the results calculated by integrating the emotional analysis results for vision and the emotional analysis results for text.
 
