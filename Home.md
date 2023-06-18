@@ -86,8 +86,57 @@ The speech can be seen being converted to Text at the bottom and written down.
     1. Create an emotional analysis learning model with Kedle's daily speech data.
     2. Data imbalance problem of learning data → handled through nearmiss. Processed data is learned by LSTM.
     3. The learned model is converted into a tensorflow lite file and uploaded to the server so that emotional analysis can be performed on the server.
+
+## 04. API
+**train the model using image and label data.**
+```python
+model.fit(image_array, Y_train, validation_data=(X_test, Y_test), batch_size=BATCH_SIZE, epochs=EPOCHS, callbacks=[model_checkpoint, reduce_lr])
+```
+**To retrieve tokenized words for negative reviews.**
+```python
+negative_words = np.hstack(train_data[train_data.label == 2]['tokenized'].values)
+```
+**To retrieve tokenized words for positive reviews.**
+```python
+positive_words = np.hstack(train_data[train_data.label == 1]['tokenized'].values)
+```
+**To retrieve tokenized words for neutral reviews.**
+```python
+neutral_words = np.hstack(train_data[train_data.label == 0]['tokenized'].values)
+```
+<img width="500" alt="img3" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/7b4af08e-6a07-4686-acb8-33ab1fa00b55">
+
+**Padding**
+```python
+def below_threshold_len(max_len, nested_list):
+  count = 0
+  for sentence in nested_list:
+    if(len(sentence) <= max_len):
+        count = count + 1
+  print('전체 샘플 중 길이가 %s 이하인 샘플의 비율: %s'%(max_len, (count / len(nested_list))*100))
+```
+- To calculate the ratio of review samples below a given maximum length.
+<img width="579" alt="img4" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/ee355615-3bf8-4377-b025-3eb66b2ff904">
+
+**Sentiment classification.**
+```python
+model.compile(optimizer='rmsprop', loss='categorical_crossentropy', metrics=['accuracy'])
+history = model.fit(X_train, y_train, epochs=15, batch_size=10, validation_split=0.1)
+```
+**Predicet Review**
+```python
+def sentiment_predict(new_sentence):
+  new_sentence = re.sub(r'[^ㄱ-ㅎㅏ-ㅣ가-힣 ]','', new_sentence)
+  new_sentence = mecab.morphs(new_sentence) # 토큰화
+  new_sentence = [word for word in new_sentence if not word in stopwords] # 불용어 제거
+  encoded = tokenizer.texts_to_sequences([new_sentence]) # 정수 인코딩
+  pad_new = pad_sequences(encoded, maxlen = max_len) # 패딩
+  print(model.predict(pad_new))
+```
+
+
   
-## 04. Marketing Plan
+## 05. Marketing Plan
 ### Market Analysis
 <img width="1011" alt="image" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/8ed5b0ee-277b-44b2-b257-a6ec1fcdfbc1">
 
@@ -104,14 +153,14 @@ In various industries such as automotive, chemicals, real estate, textiles, ener
 - O (Opportunities): With the onset of the COVID-19 pandemic, there has been a collective social stress phenomenon known as "corona blues," which indicates that the emotional analysis industry continues to exhibit a progressive growth rate.
 - T (Threats): There is a scarcity of Korean speech data, and there is a significant cost involved in building emotion detection and recognition systems, with low return on investment.
 
-## 05. Limitations and Future Development
+## 06. Limitations and Future Development
 1. Hardware limitations: Different devices have different performance, so older devices take more processing time.
 2. Since there is not much Korean speech text data, the accuracy of the text part is 86%, which has not been that high so far. More data should be collected to increase the accuracy of the emotion analysis model.
 3. When more than one person is shown on the camera, everyone is recognized.
 4. The weight of the two results of vision and voice should be calculated more accurately to derive the result value.
 5. In the future, it can be applied to CCTV, psychological counseling, and user management systems and used in various fields such as crime, psychology, and iot.
 
-## 06. 팀원
+## 07. Member
 - Kang Nahyun
     
     <aside>
@@ -154,18 +203,34 @@ In various industries such as automotive, chemicals, real estate, textiles, ener
     - email: [[hgyim00@gmail.com](mailto:hgyim00@gmail.com)]
     
 
-## 07. Data collection
-- Ai hub
-    - Korean speech data
-- kaggle
-    - Text data
-    - Facial expression data
-- ETRI 나눔
-    - 한국어 멀티모달 감정데이터셋 2020 (KEMDy20)
+## 08. Data collection
+<img width="200" alt="AIhub" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/2037d150-2957-4573-9183-1c99e97a77cd">
+
+**Ai hub**
+
+<img width="762" alt="그림1" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/6e60bca8-928d-445c-9bc0-331a7d928880">
+
+- Korean speech data
+
+
+<img width="200" alt="Kaggle" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/ebbd82d7-1080-473e-bb08-dae457a9e140">
+
+**kaggle**
+
+<img width="439" alt="스크린샷 2023-06-18 오후 4 02 58" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/4ef65e54-4b1f-4d92-9037-55a257332066">
+
+- Text data
+- Facial expression data
+
+
+<img width="130" alt="ETRI 나눔" src="https://github.com/SAG-SentimentalAnalyzeGlasses/SentimentalAnalyzeGlasses/assets/74479972/d9e87bc0-3d80-4067-85c6-8e5c7b3e7336">
+
+**ETRI 나눔**
+- 한국어 멀티모달 감정데이터셋 2020 (KEMDy20)
 
     
 
-## 08. Reference
+## 09. Reference
 - [[구글의 STT API](https://cloud.google.com/speech-to-text)](https://cloud.google.com/speech-to-text)
 - [[OpenCV 라이브러리](https://opencv.org/)](https://opencv.org/)
 - [[Sentiment Analysis with Python](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)](https://www.datacamp.com/community/tutorials/sentiment-analysis-python)
