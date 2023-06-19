@@ -33,7 +33,16 @@ SAG is an Android app that combines words and facial expressions to analyze the 
 
 - Text: Google STT(speech-to-text), Mecab
 - Vision: OpenCV
-- Graph: MPAndroidChart 
+- Graph: MPAndroidChart
+
+### How to build
+
+This repository consists of Android Studio projects. This app can be built using Android Studios.
+
+All Python code for deep learning is located in the model directory. Below is how to use the deep learning model:
+1. Copy the compiled vision model from mobilenetv2.py to /app/src/main/res/model.tflite.
+2. Create a compiled text model from mocab_lstm.ipynb.
+3. Run the server that loads the corresponding text model as nlp_server.py.
 
 ## 02. Key Features
 
