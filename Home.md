@@ -31,8 +31,8 @@ SAG is an Android app that combines words and facial expressions to analyze the 
 
 ### Library
 
-- Text: Mecab
-- Vision: OpenCV, TensorflowLite
+- Text: Google STT(speech-to-text), Mecab
+- Vision: OpenCV
 - Graph: MPAndroidChart 
 
 ## 02. Key Features
